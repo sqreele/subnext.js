@@ -1,5 +1,3 @@
-// app/lib/auth-helpers.ts
-
 import { jwtDecode } from "jwt-decode";
 
 const API_BASE_URL =
@@ -12,8 +10,8 @@ const API_BASE_URL =
 export async function refreshAccessToken(refreshToken: string) {
   try {
     const response = await fetch(`${API_BASE_URL}/api/token/refresh/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh: refreshToken }),
     });
 
@@ -24,7 +22,7 @@ export async function refreshAccessToken(refreshToken: string) {
     const refreshedTokens = await response.json();
 
     if (!refreshedTokens.access) {
-      throw new Error('Refresh response did not contain access token');
+      throw new Error("Refresh response did not contain access token");
     }
 
     // Calculate expiry time from JWT
@@ -37,9 +35,9 @@ export async function refreshAccessToken(refreshToken: string) {
       accessTokenExpires: expiresAt,
     };
   } catch (error) {
-    console.error('Error refreshing access token:', error);
+    console.error("Error refreshing access token:", error);
     return {
-      error: 'RefreshAccessTokenError',
+      error: "RefreshAccessTokenError",
     };
   }
 }
