@@ -1,6 +1,6 @@
 # Use a Node.js version compatible with npm@11.2.0
 FROM node:20.17.0-alpine AS base
-RUN npm install -g npm@11.2.0
+RUN npm install -g npm@11.5.2
 
 # Dependencies stage
 FROM base AS deps
@@ -16,8 +16,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Initialize shadcn with pinned version for reproducible builds
-RUN npx shadcn@0.9.5 init --yes
-RUN npx shadcn@0.9.5 add accordion alert alert-dialog avatar badge breadcrumb button calendar card carousel checkbox collapsible command context-menu data-table date-picker dialog drawer dropdown-menu form hover-card input input-otp label menubar navigation-menu pagination popover progress radio-group resizable scroll-area select separator sheet skeleton slider sonner switch table tabs textarea toast toggle toggle-group tooltip --yes
+RUN npx shadcn@2.10.0 init -y
+RUN npx shadcn@2.10.0 add accordion alert alert-dialog avatar badge breadcrumb button calendar card carousel checkbox collapsible command context-menu data-table date-picker dialog drawer dropdown-menu form hover-card input input-otp label menubar navigation-menu pagination popover progress radio-group resizable scroll-area select separator sheet skeleton slider sonner switch table tabs textarea toast toggle toggle-group tooltip -y
 
 # Generate Prisma client (without database connection)
 RUN npx prisma generate
