@@ -1,4 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyApp
+
+This project is a Next.js app using NextAuth and Prisma.
+
+## Environment Variables
+
+Create a `.env` file in the project root with at least the following variables:
+
+```
+# Prisma / database
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DBNAME?schema=public
+
+# NextAuth
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-strong-secret
+
+# API base URL used for Django backend
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+When building Docker images, pass `DATABASE_URL` (and other secrets) as build arguments or set them at runtime:
+
+```
+docker build \
+  --build-arg DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DBNAME?schema=public" \
+  --build-arg NEXTAUTH_SECRET="your-strong-secret" \
+  -t myapp .
+```
+
+Or provide them at runtime:
+
+```
+docker run -e DATABASE_URL=... -e NEXTAUTH_SECRET=... -p 3000:3000 myapp
+```
 
 ## Getting Started
 

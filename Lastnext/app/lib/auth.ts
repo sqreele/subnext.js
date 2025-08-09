@@ -1,7 +1,7 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { prisma } from "@/app/lib/prisma";
+import { getPrisma } from "@/app/lib/prisma";
 import { UserProfile, Property } from "@/app/lib/types";
 import { getUserProperties } from "./prisma-user-property";
 import { refreshAccessToken } from "./auth-helpers";
@@ -51,6 +51,8 @@ export const authOptions: NextAuthOptions = {
           const userId = String(decoded.user_id);
           // Calculate token expiry time
           const accessTokenExpires = decoded.exp ? decoded.exp * 1000 : Date.now() + 60 * 60 * 1000;
+
+          const prisma = getPrisma();
 
           /** 🔹 Step 3: Fetch user from Prisma database */
           let user = await prisma.user.findUnique({
