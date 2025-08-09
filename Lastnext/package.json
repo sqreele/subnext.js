@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "shadcn": "shadcn-ui"
+    "shadcn": "npx shadcn@2.10.0"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",
